@@ -1,1 +1,0 @@
-{"name":"byapar-ai","private":true,"version":"0.1.0","dependencies":{"onnxruntime-web":"1.22.0"},"scripts":{"build":"node build.mjs","test":"node tests/test.mjs"}}
