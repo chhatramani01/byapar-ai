@@ -1,38 +1,47 @@
-# Byapar AI | व्यापार
-**An offline order-drafting tool for Nepali social sellers.** Select a buyer's message on WhatsApp Web, Instagram or Facebook, or paste it manually. Review each field and copy or save the JSON. Nothing connects to a store, sends replies or submits an order.
+# Byapar AI v0.2 — preview in progress (not a release)
 
-## Start in the browser
-Clone the project, run `npm ci && npm run build && npm test` with Node 22+, then open Chrome or Edge extensions, enable Developer mode, click Load unpacked and choose the extension folder. Pin Byapar AI and choose Try example → Parse order. For a web-only version run `python -m http.server 8000 -d extension` and open http://localhost:8000. No API key required. Runtime assets are bundled at build time.
+Offline order-drafting assistant for Nepali social sellers, by
+Chhatramani Yadav. This branch contains only v0.2; v0.1 was removed
+from the tree by the owner's decision on 2026-12-16 and remains in git
+history.
 
-```text
-dai malai black tshirt XL 2 ota
-ani white hoodie M 1 ota pathaidinu
-biratnagar 5 ma COD
-```
-```json
-{"items":[{"product":"T-shirt","color":"Black","size":"XL","quantity":2},{"product":"Hoodie","color":"White","size":"M","quantity":1}],"location":"Biratnagar-5","payment":"COD"}
-```
+## What exists so far (verified, 2026-12-16)
 
-## How it works
-1. Tokenize and normalize case, digits and common phrases. Limit input to 47 tokens.
-2. A 1.27M parameter Transformer predicts intent and token roles locally with ONNX Runtime Web. [Model card](model/README.md)
-3. A catalog lookup canonicalizes known words. Quantity, ward and intent rules resolve common conflicts. Join words separate items. Results remain editable. Non-order exports include the intent.
-4. The extension requests activeTab and scripting only to read a user-selected snippet on click. No persistent chat storage or analytics. Closing the popup clears the draft. Clipboard and downloaded files may contain private information.
+- `docs/EXECUTION_LEDGER.md` — inspected SHAs, reproduced v0.1 tests,
+  recorded blockers (GitHub not connected, no HF token here, and the
+  preserve-v0.1 vs delete-old-HF conflict awaiting owner confirmation).
+- `data/SCHEMA.md` + `tools/validate_dataset.py` — conversation schema and
+  validator (evidence quotes must be exact substrings; offsets computed;
+  duplicates, phone numbers and invented payment verification rejected).
+- `data/pilot/` — LLM-authored pilot conversations, authored from scratch
+  by Muse in resumable batches. **Actual counts are in
+  `data/PROVENANCE.md`; the 200,000 target is not yet
+  reached and must not be claimed.**
+- `model/model.py` — 6-layer Transformer encoder, width 256, 4 heads,
+  FFN 768, 512-token context, status + span heads (parameter count printed
+  by the module; ~6–7M at 10K vocab).
+- `model/tokenizer.py` — byte-level BPE trained only on v0.2 authored data.
+- `model/train.py` — resumable training (dynamic padding, AMP on CUDA,
+  gradient accumulation/clipping, early stopping). Pilot-scale only until
+  data milestones are reached; Kaggle/Colab T4 path for full training.
+- `model/export_onnx.py` — FP32 ONNX export, PyTorch/ONNX parity check,
+  CPU latency, INT8 dynamic quantization attempt with honest reporting.
+- `extension/export.mjs` — dependency-free CSV (UTF-8 BOM, one row per
+  item, formula-injection neutralized) and genuine XLSX (Orders / Items /
+  Needs Review, order-level fee/discount counted once), plus exact-host
+  HTTPS social-link validation. Tested by `tests/test_export.mjs` and
+  reopened with openpyxl.
 
-## Results and limits
-The [dataset](data/README.md) includes 200,000 distinct synthetic messages. The 10,000 test messages gave 99.06% exact neural tag sequence plus intent and 99.75% complete hybrid output including intent. Shared catalog and explicit intent keywords make this an easy test. Synthetic data cannot validate real inbox accuracy. Unknown products, ambiguous quantities, multiple addresses, partial cancellations, negation and corrections across messages can produce wrong drafts. Check every item. No direct social platform integration or background inbox scraping.
+## Not done yet
 
-## Reproduce
-Use Python 3.12. Run from the repository root.
-```sh
-pip install -r requirements.txt
-python generate.py
-python train.py
-python export.py
-python evaluate.py
-node tests/score.mjs
-npm ci && npm run build && npm test
-```
-To score the shipped model skip generation, training and export. Training regenerates config and weights. Regenerate the ONNX immediately afterwards. Each training run can differ by device. The evaluator saves predictions locally, then the Node scorer reconstructs the same label decisions and compares ordered JSON fields. The WebAssembly tests run independently. Public upload for the owner only uses hf auth login followed by python publish.py.
+Full 400 pilot → 5K/25K/50K/100K/200K authored batches; sealed test set;
+trained/benchmarked v0.2 model; MV3 side-panel extension with the new
+model bundled; evaluation figures from real metrics; publication to
+GitHub/Hugging Face. Nothing here is published, and no old Hugging Face
+dataset or model has been deleted.
 
-MIT · Chhatramani Yadav · Third-party ONNX Runtime Web is distributed under its own license.
+## Data rule
+
+Every v0.2 conversation is composed from scratch by the language model.
+No generators, templates, slot filling, paraphrase families, or legacy
+procedural data in v0.2 training, tokenizer fitting, dev or test.

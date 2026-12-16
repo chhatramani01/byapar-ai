@@ -1,12 +1,46 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Byapar AI</title>
-<link rel="stylesheet" href="style.css">
-<main><header><svg viewBox="0 0 40 40" width="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#cbfa75"/><path d="M10 15h20l-1 15H11zM15 17v-4a5 5 0 0 1 10 0v4M16 23l3 3 6-6" stroke="#102d2b" fill="none" stroke-width="2.2"/></svg><b>Byapar <i>AI</i></b><small>● &nbsp; On device</small></header>
-<section><div><label for="msg">Customer message</label><button id="sample">Try example</button></div>
-<textarea id="msg" placeholder="Paste a message in Nepali, Romanized Nepali or English…" rows="4" maxlength="2500"></textarea>
-<div><button id="selection">Use selection</button><button id="run">Parse order &nbsp; →</button></div>
-<p role="status" id="status">Review each draft. Nothing is sent or saved.</p></section>
-<section hidden id="result"><div><strong id="intent"></strong><button id="add">+ Item</button></div>
-<div id="rows"></div><div id="details"></div><p id="warning"></p>
-<div><button id="clear">Clear</button><button id="copy">Copy JSON</button><button id="save">Save JSON ↓</button></div></section>
-<footer>BYAPAR &nbsp; / &nbsp; NEPAL &nbsp; · &nbsp; 01 &nbsp; &nbsp; &nbsp; Local ONNX inference</footer></main>
-<script type="module" src="app.mjs"></script></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Byapar AI v0.2 preview</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 12px; font-size: 14px; }
+  textarea { width: 100%; min-height: 110px; box-sizing: border-box; }
+  input[type=text] { width: 100%; box-sizing: border-box; margin: 4px 0; }
+  button { margin: 4px 4px 4px 0; padding: 6px 10px; cursor: pointer; }
+  table { border-collapse: collapse; width: 100%; margin-top: 8px; }
+  td, th { border: 1px solid #ccc; padding: 4px; }
+  td input { width: 64px; border: none; }
+  .note { color: #555; font-size: 12px; }
+  .warn { color: #a33; }
+</style>
+</head>
+<body>
+<h2>Byapar AI · व्यापार <small>v0.2 preview</small></h2>
+<p class="note">Offline order drafts / अफलाइन अर्डर ड्राफ्ट. Everything stays
+on this device. A price inquiry never becomes a sale by itself; check every
+field before export. Parser: rules fallback until the 5K model milestone.</p>
+
+<label>Social link (optional, opens only when you click)
+<input type="text" id="link" placeholder="https://www.instagram.com/p/…"></label>
+<button id="openLink">Validate &amp; open link</button>
+<span id="linkMsg" class="note"></span>
+
+<label>Conversation (paste, one message per line; prefix seller: for seller)
+<textarea id="chat" placeholder="dai malai black tshirt XL 2 ota&#10;biratnagar 5 ma COD"></textarea></label>
+<button id="importSelection">Import selected text from tab</button>
+<button id="parse">Parse order / अर्डर निकाल्नुहोस्</button>
+<button id="undo">Undo</button>
+<button id="clear">Delete all</button>
+
+<div id="result"></div>
+<div id="items"></div>
+<p id="unresolved" class="warn"></p>
+<label><input type="checkbox" id="approved"> I reviewed and approve this draft for export</label><br>
+<button id="csv">Export CSV</button>
+<button id="xlsx">Export Excel (.xlsx)</button>
+<p class="note">Exports contain approved fields only — no raw chat, no private
+URLs, no contact fields. Payment settlement is never inferred.</p>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

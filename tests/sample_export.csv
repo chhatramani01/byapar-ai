@@ -1,0 +1,4 @@
+﻿order_id,product,variant,size,color,quantity,unit,unit_price_npr,line_total_npr,city,ward,payment,status,source_platform
+local-1,कालो टिसर्ट,,XL,Black,2,ota,999,1998,Biratnagar,5,COD,buyer_confirmed,instagram
+local-1,'=cmd|' /C calc'!A0,,M,White,1,ota,1499,1499,Biratnagar,5,COD,buyer_confirmed,instagram
+local-2,चामल,,,,2,kg,,,,4,,incomplete,paste
