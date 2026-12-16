@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+tests/predictions.jsonl
+extension/ort*
+extension/config.json
+extension/model.onnx
+model/*.pt
+model/*.tmp
+*.zip
+.env

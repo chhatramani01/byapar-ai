@@ -1,0 +1,9 @@
+{
+  "manifest_version":3,
+  "name":"Byapar AI · Order parser",
+  "description":"Turn selected or pasted Nepali retail messages into editable orders locally.",
+  "version":"0.1.0",
+  "permissions":["activeTab","scripting"],
+  "action":{"default_popup":"index.html","default_title":"Byapar AI"},
+  "content_security_policy":{"extension_pages":"script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src 'self'"}
+}
