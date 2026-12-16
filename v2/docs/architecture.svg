@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="300" viewBox="0 0 980 300" role="img" aria-label="Byapar AI v0.2 data flow: seller imports a permitted conversation, local BPE tokenizer and Transformer encoder predict status and spans, deterministic cart reconstruction with evidence, seller edits and approves, then CSV or Excel export. Nothing leaves the device.">
+  <rect width="980" height="300" fill="#ffffff"/>
+  <text x="490" y="34" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#1a1a2e">Byapar AI v0.2 — offline data flow</text>
+  <g font-family="sans-serif" font-size="14" fill="#1a1a2e" text-anchor="middle">
+    <rect x="20" y="90" width="160" height="90" rx="10" fill="#e8f0fe" stroke="#3b6ea5"/>
+    <text x="100" y="125">Seller imports</text><text x="100" y="145">permitted chat /</text><text x="100" y="165">paste / export</text>
+    <rect x="215" y="90" width="160" height="90" rx="10" fill="#e6f4ea" stroke="#3a7d44"/>
+    <text x="295" y="125">Byte-level BPE</text><text x="295" y="145">512-token window</text><text x="295" y="165">speaker markers</text>
+    <rect x="410" y="90" width="180" height="90" rx="10" fill="#fef7e0" stroke="#b8860b"/>
+    <text x="500" y="120">Transformer encoder</text><text x="500" y="140">6 layers · d=256 · ONNX</text><text x="500" y="160">status + span heads</text>
+    <rect x="625" y="90" width="170" height="90" rx="10" fill="#f3e8fd" stroke="#7b4fa6"/>
+    <text x="710" y="120">Cart reconstruction</text><text x="710" y="140">corrections, evidence,</text><text x="710" y="160">uncertainty flags</text>
+    <rect x="825" y="90" width="140" height="90" rx="10" fill="#fce8e6" stroke="#a63d40"/>
+    <text x="895" y="125">Seller edits &amp;</text><text x="895" y="145">approves →</text><text x="895" y="165">CSV / XLSX</text>
+    <g stroke="#555" stroke-width="2" marker-end="url(#a)">
+      <line x1="180" y1="135" x2="212" y2="135"/><line x1="375" y1="135" x2="407" y2="135"/>
+      <line x1="590" y1="135" x2="622" y2="135"/><line x1="795" y1="135" x2="822" y2="135"/>
+    </g>
+    <text x="490" y="235" font-size="14" fill="#444">All processing local in the browser extension. No chat leaves the device, no messages are sent, payment settlement is never inferred.</text>
+    <text x="490" y="262" font-size="13" fill="#777">A price inquiry never silently becomes a sale; seller suggestions alone cannot confirm an order.</text>
+  </g>
+  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6" fill="#555"/></marker></defs>
+</svg>
