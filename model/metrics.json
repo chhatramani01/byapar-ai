@@ -1,6 +1,0 @@
-{
-  "test": 10000,
-  "intent_accuracy": 1.0,
-  "joint_sequence_accuracy": 0.9906,
-  "tag_micro_f1": 0.9989083341861973
-}
