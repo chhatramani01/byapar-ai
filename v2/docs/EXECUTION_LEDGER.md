@@ -64,3 +64,17 @@ content hash) recorded in `v2/data/PROVENANCE.md`.
    `python3 v2/tools/validate_dataset.py v2/data/pilot/*.jsonl`.
 3. Train pilot model (`v2/model/train.py`), export ONNX, benchmark.
 4. Only then scale batches and prepare publication allowlist/manifest.
+
+## Update 2026-12-16 evening
+
+- Pilot batches 001-003 authored and validated: 300/400 conversations
+  (75/group), all LLM-authored from scratch. Batch 004 in progress.
+- GitHub connected by owner; repository access verified as
+  chhatramani01. Remote branch `v0.2` created from main and snapshot
+  pushed: commit c9a21ff8a38cf4cabc97c3b380df370411e6f304
+  (25 text files under v2/; binary sample XLSX excluded from snapshot).
+  Main/v0.1 untouched. Nothing deleted on Hugging Face.
+- PyTorch 2.15.0+cpu and onnxruntime 1.32.0 installed in local venv.
+  Model parameter count measured: 6,647,573 (6.65M) at 10K vocab.
+- Pilot smoke training on 300 conversations started; results are
+  pipeline verification only, not a release model or benchmark claim.

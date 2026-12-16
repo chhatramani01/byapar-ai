@@ -322,3 +322,178 @@ validates, counts, deduplicates, and computes offsets.
   discussed" with no prior chat in the record.
 - Near-duplicate (shingle) screening across batches has not yet
   been run; only exact-duplicate rejection via the validator.
+
+## Batch pilot-004
+
+- Date: 2026-12-16 (Asia/Katmandu)
+- Authoring system: Muse (language model, direct authorship)
+- Prompt revision: master-brief-v02 + schema v1 + conventions v2
+- Method: four parallel writer agents, one per language group, each
+  inventing products, voices, and situations independently from
+  scratch; dialogue written first, annotation derived from the
+  dialogue only. Writers did not read earlier pilot dialogues or any
+  legacy data (only PROVENANCE.md summaries informed the
+  coordinator's brief); the coordinator validated all sixteen pilot
+  files (001–004) together, which also screens exact-duplicate
+  conversations across batches. Status mixes were deliberately
+  uneven per group (no identical quotas): Devanagari
+  incomplete/disputed-heavy, English inquiry-leaning, Roman
+  confirmed-heavy, mixed needs_review/disputed-heavy.
+- Split: `pilot`; source_type: `llm_authored_fictional`
+- IDs: `pilot-ne-0076..0100`, `pilot-en-0076..0100`,
+  `pilot-roman-0076..0100`, `pilot-mixed-0076..0100`
+- Progress: cumulative pilot count is now **400 of 400** (100 per
+  language group). The pilot is complete; the 200,000 target does
+  not exist.
+
+### Accepted counts
+
+| Group | File | Accepted |
+|---|---|---:|
+| ne_devanagari | `v2/data/pilot/pilot-004-ne_devanagari.jsonl` | 25 |
+| en | `v2/data/pilot/pilot-004-en.jsonl` | 25 |
+| roman_ne | `v2/data/pilot/pilot-004-roman_ne.jsonl` | 25 |
+| mixed | `v2/data/pilot/pilot-004-mixed.jsonl` | 25 |
+| **Total** | | **100** |
+
+- Rejected: 0. Each writer self-validated its own file (all passed;
+  pre-validation authoring fixes included Devanagari converting 3
+  records to single-turn to hit the multi-turn share, English
+  correcting 4 per-turn lang tags, Roman fixing a grocery-list
+  total/discount arithmetic). The combined validator run over this
+  batch's four files (total=100 VALID) and over all sixteen pilot
+  files (total=400 VALID, no exact duplicates across batches) both
+  passed on the first attempt.
+
+### SHA-256 (as printed by `v2/tools/validate_dataset.py`)
+
+- `pilot-004-ne_devanagari.jsonl`: `df1b7d9cb1b25faa256d8f3c5d742c7b8420f74e33e6431e39f92dee333c0389`
+- `pilot-004-en.jsonl`: `9e33068c582993dd964d85d819c8b87eecd67cc5e6a2ca21f897042ab821c8c0`
+- `pilot-004-roman_ne.jsonl`: `3f738489321c6a849d4592fae2379489a60803d3ee6bdf365c419d83051b1248`
+- `pilot-004-mixed.jsonl`: `daa9d3d6803325dbbb92ffcf79dd35a2c5da7262c306d87072048b61997a2515`
+
+### Distribution (validator output, this batch's four files together)
+
+- total=100, VALID
+- Groups: en 25, mixed 25, ne_devanagari 25, roman_ne 25
+- Status: buyer_confirmed 34, inquiry 21, incomplete 17,
+  disputed 11, needs_review 9, cancelled 8
+- Per-group status: ne_devanagari incomplete 8 / disputed 5 /
+  inquiry 5 / buyer_confirmed 5 / cancelled 1 / needs_review 1;
+  en buyer_confirmed 11 / inquiry 7 / incomplete 3 / cancelled 2 /
+  disputed 1 / needs_review 1; roman_ne buyer_confirmed 12 /
+  inquiry 6 / cancelled 3 / incomplete 2 / disputed 1 /
+  needs_review 1; mixed buyer_confirmed 6 / needs_review 6 /
+  disputed 4 / incomplete 4 / inquiry 3 / cancelled 2
+- Domain: clothing 16, grocery 14, electronics 12, home 12,
+  footwear 9, accessories 8, cosmetics 8, gift 8, printing 8,
+  other 5
+- Turns: multi-turn 72, single-turn 28 (435 turns total, lengths
+  1–11; 11 chats of 8–11 turns)
+- Multi-item records: 25 (validator count; includes a few inquiry
+  comparison-candidate records)
+
+### Additional counts (counting only, from this batch's annotations)
+
+- Payment method stated: COD 21, eSewa 11, Khalti 6, bank 6,
+  Fonepay 5, unstated 51. Split payments (advance + COD remainder)
+  appear in every group, recorded as the advance method with the
+  remainder in `unresolved` — a schema limit, see weaknesses.
+- Buyer claimed paid (verified always false): 18
+- Delivery fee stated: 30 (of which free delivery = 0: 9);
+  discount stated: 21 (up from 3–6 in earlier batches, as briefed);
+  ward stated: 25
+- Records with removed_items: 12; records with unresolved
+  questions: 77; records containing emoji: 6; records with empty
+  items: 12
+- Per-turn lang tags (435 turns): ne 136, roman_ne 131, en 108,
+  mixed 60 — mixed-group turns are no longer uniformly `mixed`;
+  pure Devanagari/English/Roman turns are tagged honestly.
+
+### Conventions applied (unchanged)
+
+- Cancelled/removed items only in `removed_items`; comparison
+  candidates in `items` only with status `inquiry`; total-only
+  price leaves `unit_price_npr` null; free delivery/item recorded
+  as 0 and free add-ons are not items; district-only location has
+  city null with the district in landmark; ambiguous unresolvable
+  reference has `items: []` and status `needs_review`;
+  `buyer_confirmed` requires explicit buyer confirmation of
+  item + quantity; a seller suggestion alone never confirms;
+  disputed unknown quantity is null; `payment.verified` always
+  false; ward never a quantity; unknown values null; no real phone
+  numbers or credentials. Split payment: advance method in
+  `payment.method`, COD remainder in `unresolved`.
+
+### Known quality weaknesses (honest notes from the writers)
+
+- Dialogue remains cleaner and more complete-sentence than real
+  Facebook/WhatsApp/Messenger threads in all groups: Devanagari
+  typing errors are present but light (colloquial shortenings,
+  missing-halant style), Roman spelling variation is light, emoji
+  in only 6/100 records this batch, seller voices somewhat uniform
+  in politeness.
+- A few single-turn confirmations reference prior context not in
+  the record (price/address unstated, annotated null + unresolved).
+- One mixed record conveys ward 6 by a Roman homophone, which a
+  model may find hard; a couple of confirmed orders lack a delivery
+  address in-chat (flagged in `unresolved`); combo/total pricing
+  leaves several unit prices null by design.
+- Split payments still cannot be represented by the single
+  `payment.method` enum (advance method + remainder in
+  `unresolved`); needs a schema decision before scale-up.
+- Payment method unstated in 51/100 records (mostly
+  inquiry/incomplete/cancelled/needs_review).
+- Near-duplicate (shingle) screening across batches has not yet
+  been run; only exact-duplicate rejection via the validator.
+
+## Pilot summary (batches pilot-001 to pilot-004)
+
+- **400 conversations total, 100 per language group**
+  (ne_devanagari / en / roman_ne / mixed), all composed from
+  scratch by Muse on 2026-12-16 in four batches of 100 (four
+  parallel writers per batch, one per group). No generators,
+  templates, slot replacement, paraphrase families, or legacy
+  procedural data were used at any point; code only validated,
+  counted, and computed offsets. The 200,000-conversation target
+  does **not** exist; the next milestone is 5,000.
+- Throughput note: the full 400 pilot (16 files, 1,544 turns) was
+  authored and validated within a single day (2026-12-16) across
+  four sequential batches. At this observed rate, 5,000 is a
+  multi-day effort and 200,000 is far beyond a single session or
+  day; scale-up must stay in resumable, validated batches with
+  provenance per batch, and counts must always be reported as
+  actually authored, never projected as done.
+- Cumulative distribution (validator, all sixteen files):
+  total=400 VALID; status buyer_confirmed 157, inquiry 95,
+  incomplete 68, disputed 29, cancelled 28, needs_review 23;
+  domain clothing 52, grocery 50, home 48, footwear 43,
+  electronics 42, cosmetics 37, gift 35, accessories 33,
+  printing 32, other 28; turns multi-turn 331, single-turn 69
+  (1,544 turns, lengths 1–11, 21 chats of 8–11 turns);
+  multi-item records 123.
+- Cumulative additional counts: payment COD 97, eSewa 32,
+  Khalti 24, Fonepay 17, bank 16, unstated 214; buyer claimed
+  paid 68 (verified always false); delivery fee stated 90
+  (free = 0: 18); discount stated 35; ward stated 130; records
+  with removed_items 40; records with unresolved questions 298;
+  records with empty items 42; records containing emoji 47.
+  Per-turn lang tags (1,544 turns): roman_ne 431, ne 417, en 359,
+  mixed 337.
+- Pilot-level honest weaknesses: dialogue is systematically
+  cleaner and more regularly structured than real seller inboxes
+  (light typos/emoji, uniform seller politeness, explicit
+  "confirm" wording); status/domain mixes reflect brief targets
+  more than natural variation, though batch 004 was deliberately
+  uneven; payment method is unstated in over half of records;
+  split payments exceed the current schema; a minority of
+  annotations involve judgment calls (incomplete vs inquiry,
+  comparison candidates, total-only prices); near-duplicate
+  shingle screening and any human review have **not** been done —
+  second-pass Muse review must never be described as independent
+  human review. No human-authored examples exist (0).
+- Next steps toward 5K: settle the split-payment schema question,
+  run near-duplicate screening across the pilot, keep per-batch
+  provenance and uneven natural mixes, increase typo/emoji/voice
+  messiness, and reserve split-specific shops/catalogs/scenario
+  groups before authoring train/dev/sealed-test partitions.
